@@ -1,0 +1,10 @@
+build/
+build-*/
+bin/
+bin-*/
+data/
+*.o
+*.d
+.DS_Store
+data-server.log
+__pycache__/

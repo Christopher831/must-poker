@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-25T04:10:00+08:00",
+ "title": "Design System: MUST Poker",
+ "extensions": {
+  "colorMeta": {
+   "ink": {
+    "role": "neutral",
+    "displayName": "墨绿"
+   },
+   "mint-2": {
+    "role": "neutral",
+    "displayName": "薄荷绿"
+   },
+   "jade": {
+    "role": "primary",
+    "displayName": "翠绿罐身"
+   },
+   "yolk": {
+    "role": "accent",
+    "displayName": "蛋黄"
+   },
+   "red": {
+    "role": "danger",
+    "displayName": "朱红"
+   },
+   "paper": {
+    "role": "surface",
+    "displayName": "白瓷"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "黄油体",
+    "purpose": "桌名、页面标题、名次，20px 以上。"
+   },
+   "body": {
+    "displayName": "界面文字",
+    "purpose": "其余所有文字。"
+   },
+   "number": {
+    "displayName": "数字",
+    "purpose": "筹码、底池、下注，等宽。"
+   }
+  },
+  "shadows": [
+   {
+    "name": "overlay",
+    "value": "0 18px 50px oklch(0.31 0.055 168 / 0.35)",
+    "purpose": "只给对话框和浮层。"
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease",
+    "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "purpose": "所有状态变化。"
+   },
+   {
+    "name": "lid",
+    "value": "450ms",
+    "purpose": "开盖：等待室罐盖变成台面边圈。"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "lobby-single",
+    "value": "1020px"
+   },
+   {
+    "name": "phone",
+    "value": "860px"
+   },
+   {
+    "name": "login-single",
+    "value": "700px"
+   },
+   {
+    "name": "short",
+    "value": "max-height 560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "主按钮",
+   "kind": "button",
+   "refersTo": "button-main",
+   "description": "一屏一个的主操作。",
+   "html": "<button class=\"ds-main\">加入</button>",
+   "css": ".ds-main{min-height:42px;padding:8px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--yolk);color:var(--ink);font:700 15px var(--text)}.ds-main:hover{background:var(--yolk-2)}.ds-main:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-main:active{transform:translateY(1px)}"
+  },
+  {
+   "name": "普通按钮",
+   "kind": "button",
+   "refersTo": "button",
+   "description": "其余操作。",
+   "html": "<button class=\"ds-btn\">观看</button>",
+   "css": ".ds-btn{min-height:42px;padding:8px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:700 15px var(--text)}.ds-btn:hover{background:var(--mint-1)}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+  },
+  {
+   "name": "输入框",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "表单字段。",
+   "html": "<input class=\"ds-input\" placeholder=\"说点什么\">",
+   "css": ".ds-input{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font:400 16px var(--text)}.ds-input:focus{outline:3px solid var(--ink);outline-offset:1px}"
+  },
+  {
+   "name": "罐身面板",
+   "kind": "card",
+   "refersTo": "panel",
+   "description": "双线边框，内容停在内线以内。",
+   "html": "<section class=\"ds-tin\"><div>网络成分表</div></section>",
+   "css": ".ds-tin{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:5px}.ds-tin::before{content:\"\";position:absolute;inset:4px;border:1px solid var(--mint-3);border-radius:12px}.ds-tin>div{padding:16px 18px}"
+  },
+  {
+   "name": "名牌",
+   "kind": "custom",
+   "refersTo": "tray",
+   "description": "座位。轮到谁用蛋黄。",
+   "html": "<div class=\"ds-plate\"><b>杏仁饼</b><span>加注</span><i>1,480</i></div>",
+   "css": ".ds-plate{display:grid;grid-template:21px 23px/1fr auto;width:150px;padding:4px 9px 6px;background:var(--yolk);border:2px solid var(--ink);border-radius:11px;font:600 14px var(--text);align-items:center}.ds-plate b{grid-column:1/-1}.ds-plate i{font-style:normal;font-weight:800;font-size:17px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "手信铁罐",
+  "overview": "网络课讲封装，手信铺也讲封装。每张牌桌是一只印着澳门地名的铁罐，每一帧报文是一件贴了标签的包裹。",
+  "keyCharacteristics": [
+   "印铁四色平涂",
+   "双线边框",
+   "地标罐盖",
+   "食品标签语法的网络数据"
+  ],
+  "rules": [
+   {
+    "name": "蛋黄专色",
+    "body": "只给主按钮和轮到你。",
+    "section": "colors"
+   },
+   {
+    "name": "朱红专色",
+    "body": "只给全下、危险、红心方块。",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "金额写在按钮上",
+   "状态写在固定的格子里"
+  ],
+  "donts": [
+   "渐变、发光、毛玻璃",
+   "黄油体用在小字上",
+   "红日加放射线"
+  ]
+ }
+}

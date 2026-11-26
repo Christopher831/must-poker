@@ -1,0 +1,38 @@
+# 网关：HTTP + WebSocket。前面是 nginx（HTTPS），所以也只在本机监听。
+[Unit]
+Description=MUST Poker web gateway
+After=network.target must-poker-server.service
+Wants=must-poker-server.service
+
+[Service]
+ExecStart=/opt/must-poker/bin/gateway -l 6932 -b 127.0.0.1 -h 127.0.0.1 -p 6878 -i 127.0.0.1 -w /opt/must-poker/web -x
+DynamicUser=yes
+Restart=always
+RestartSec=2
+KillMode=mixed
+TimeoutStopSec=5
+
+Nice=5
+MemoryMax=250M
+CPUQuota=60%
+TasksMax=80
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX
+SystemCallFilter=@system-service
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 239.68.78.0/24
+
+[Install]
+WantedBy=multi-user.target

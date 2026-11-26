@@ -1,0 +1,57 @@
+# MUST Poker 的 nginx 站点。把 poker.example.com 换成自己的域名，放进 /etc/nginx/sites-available/。
+# 第一次先只留 80 端口那段，用 certbot 拿到证书之后再加 443 那段。
+#
+# 不要在 listen 443 后面加 http2：它会连带改掉同一台机器上其他站点的行为。
+
+# 限制这个站点自己能占多少连接，免得它被打的时候拖累同机的别的网站
+limit_conn_zone $server_name zone=mustpoker:1m;
+limit_conn_zone $binary_remote_addr zone=mustpoker_ip:1m;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name poker.example.com;
+
+    location /.well-known/acme-challenge/ { root /var/www/must-poker-acme; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name poker.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/poker.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/poker.example.com/privkey.pem;
+    include             /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam         /etc/letsencrypt/ssl-dhparams.pem;
+
+    limit_conn mustpoker 400;
+    limit_conn mustpoker_ip 120;
+    client_max_body_size 16k;
+
+    gzip on;
+    gzip_proxied any;
+    gzip_vary on;
+    gzip_types text/css text/javascript image/svg+xml application/manifest+json;
+
+    proxy_http_version 1.1;
+
+    location / {
+        proxy_pass http://127.0.0.1:6932;
+        # proxy_set_header 在 location 里出现一条，外面的就都不继承了，所以要写全
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Connection "";
+    }
+    location = /ws {
+        proxy_pass http://127.0.0.1:6932;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 75s;
+        proxy_send_timeout 75s;
+        proxy_buffering off;
+    }
+}

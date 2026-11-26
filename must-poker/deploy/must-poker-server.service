@@ -1,0 +1,40 @@
+# 游戏服务器（大厅 + 牌桌）。只在本机监听，外面只能经过网关进来。
+[Unit]
+Description=MUST Poker game server
+After=network.target
+
+[Service]
+ExecStart=/opt/must-poker/bin/server -p 6878 -b 127.0.0.1 -i 127.0.0.1 -d /var/lib/must-poker -t 25 -w 5000
+DynamicUser=yes
+StateDirectory=must-poker
+Restart=always
+RestartSec=2
+# 先让大厅自己收尾（给牌桌发 SIGTERM、退款、存盘），剩下没退的再杀
+KillMode=mixed
+TimeoutStopSec=8
+
+# 和机器上别的服务隔开：资源有上限，文件系统只读，只许和本机通信
+Nice=5
+MemoryMax=250M
+CPUQuota=60%
+TasksMax=80
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX
+SystemCallFilter=@system-service
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 239.68.78.0/24
+
+[Install]
+WantedBy=multi-user.target
